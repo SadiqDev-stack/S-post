@@ -8,8 +8,6 @@ import {
     useRef
 } from "react";
 
-
-
 import axios from "axios";
 
 const appName = "S'Post ";
@@ -26,7 +24,7 @@ const endpoints = {
 const timerDelay = 200; // ms
 const blurDislikes = 100;
 const maxPostContentLength = 100000;
-const maxAuthorName = 25;
+const maxAuthorName = 30;
 const isLargeScreen = typeof innerWidth == "number" ? (innerWidth >= 600 && innerHeight >= 600) : true
 
 const scrollLap = 50;
