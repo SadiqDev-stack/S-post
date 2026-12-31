@@ -21,11 +21,14 @@ const endpoints = {
     copyPost: `${API_BASE_URL}/post/single`
 };
 
-const timerDelay = 200; // ms
+const timerDelay = 200;
 const blurDislikes = 100;
 const maxPostContentLength = 100000;
 const maxAuthorName = 30;
-const isLargeScreen = typeof innerWidth == "number" ? (innerWidth >= 600 && innerHeight >= 600) : true
+const isLargeScreen =
+    typeof innerWidth == "number"
+        ? innerWidth >= 600 && innerHeight >= 600
+        : true;
 
 const scrollLap = 50;
 const scrolledEnd = ele => {
@@ -86,10 +89,8 @@ const Bar = ({ Content, name }) => {
     const currentBar = useContext(currentBarContext);
     return (
         <div
-            className="bar"
-            style={{
-                display: name === currentBar ? "flex" : "none"
-            }}
+            className={`bar ${name === currentBar ? "bar--active" : ""}`}
+            style={{ display: name === currentBar ? "flex" : "none" }}
         >
             {Content}
         </div>
@@ -101,7 +102,7 @@ const Button = ({ name, click, content }) => {
     const active = currentBar === name;
     return (
         <button
-            className={active ? "nav active-nav clickable" : "nav clickable"}
+            className={`nav clickable ${active ? "nav--active" : ""}`}
             name={name}
             onClick={click}
         >
@@ -136,6 +137,7 @@ const Image = ({ src }) => {
             onLoad={() => setLoaded(true)}
             onError={() => setLoaded("error")}
             src={imgSrc}
+            alt=""
         />
     );
 };
@@ -150,7 +152,7 @@ const ImagePicker = ({ onSelect }) => {
             if (onSelect) onSelect(file);
             const url = URL.createObjectURL(file);
             setImageUrl(url);
-            e.target.value = ""; // ✅ reset correctly
+            e.target.value = "";
         }
     };
 
@@ -172,7 +174,7 @@ const ImagePicker = ({ onSelect }) => {
                 hidden
             />
             {!imageUrl ? (
-                <span>Select Image 🖼️</span>
+                <span className="imagePicker__hint">Select Image 🖼️</span>
             ) : (
                 <Image src={imageUrl} />
             )}
@@ -182,10 +184,10 @@ const ImagePicker = ({ onSelect }) => {
 
 const Spinner = ({ content, loading = true }) => {
     return loading ? (
-        <>
+        <div className="spinner-wrap">
             <div className="spinner"></div>
-            <span className="mt-[1rem] text-white font-bold">{content}</span>
-        </>
+            {content && <span className="spinner-text">{content}</span>}
+        </div>
     ) : null;
 };
 
@@ -252,36 +254,52 @@ const Post = ({ post, setPosts }) => {
     };
 
     return (
-        <div className={dislikes >= blurDislikes ? "blured post" : "post"}>
-            <div className="head">
-                <span className="author">{author} </span>
+        <article className={`post-card ${dislikes >= blurDislikes ? "post-card--blur" : ""}`}>
+            <header className="post-card__head">
+                <span className="post-card__author">{author || "Anonymous"}</span>
                 {navigator.clipboard && (
-                    <span onClick={() => copyPost(_id)} className="copy">
+                    <button
+                        onClick={() => copyPost(_id)}
+                        className="post-card__copy clickable"
+                        type="button"
+                    >
                         copy 📍
-                    </span>
+                    </button>
                 )}
-            </div>
+            </header>
 
-            {image && image !== "undefined" && <Image src={image} />}
-            <div onClick={toggleContent} className="content">
+            {image && image !== "undefined" && (
+                <div className="post-card__media">
+                    <Image src={image} />
+                </div>
+            )}
+
+            <div onClick={toggleContent} className="post-card__content clickable">
                 {content.text}
             </div>
-            <div className="feet">
-                <span className="date">Post Time: {formatTime(createdAt)}</span>
-                <span
-                    onClick={() => likePost(true)}
-                    className="likes clickable"
-                >
-                    ♥️{likes}
+
+            <footer className="post-card__feet">
+                <span className="post-card__date">
+                    {formatTime(createdAt)}
                 </span>
-                <span
-                    onClick={() => likePost(false)}
-                    className="dislikes clickable"
-                >
-                    👎 {dislikes}
-                </span>
-            </div>
-        </div>
+                <div className="post-card__reactions">
+                    <button
+                        onClick={() => likePost(true)}
+                        className="reaction reaction--like clickable"
+                        type="button"
+                    >
+                        ♥️ {likes}
+                    </button>
+                    <button
+                        onClick={() => likePost(false)}
+                        className="reaction reaction--dislike clickable"
+                        type="button"
+                    >
+                        👎 {dislikes}
+                    </button>
+                </div>
+            </footer>
+        </article>
     );
 };
 
@@ -308,8 +326,8 @@ const App = () => {
         if (postInput.current) {
             postInput.current.style.minHeight = breaks >= 3 ? "200px" : "100px";
             postInput.current.style.borderColor = isMaxContentHitted()
-                ? "red"
-                : "white";
+                ? "var(--danger)"
+                : "var(--border)";
         }
     }, [postContent]);
 
@@ -408,138 +426,172 @@ const App = () => {
 
     return (
         <currentBarContext.Provider value={currentBar}>
-            <div className="header">
-                <span className="appName">{appName} </span>
-                <div className="navs">
-                    <Button name="post" click={() => setCurrentBar("post")} />
-                    <Button
-                        name="composer"
-                        click={() => setCurrentBar("composer")}
-                    />
-                    <Button
-                        name="Go Home"
-                        click={() => {
-                            location.href = endpoints.homePage;
-                        }}
-                    />
-                </div>
-            </div>
-
-            <Bar
-                name="post"
-                Content={
-                    <>
-                        <h3 className="title">Post</h3>
-                        <div className="posts" ref={postBar}>
-                            {posts.length ? (
-                                posts.map((p, i) => (
-                                    <Post
-                                        key={p._id || i}
-                                        post={p}
-                                        setPosts={setPosts}
-                                    />
-                                ))
-                            ) : (
-                                <span className="none">
-                                    Wait While Post Load ⛔{" "}
-                                    <Spinner loading />
-                                </span>
-                            )}
-                        </div>
-
-                        {postScrolledEnd || isLargeScreen ? (
-                            <button
-                                onClick={() => fetchPost()}
-                                className={
-                                    !loadingPost
-                                        ? "loading-btn"
-                                        : "loading-btn inactive"
-                                }
-                            >
-                                {!loadingPost ? "Load More" : "Loading More..."}
-                            </button>
-                        ) : null}
-                    </>
-                }
-            />
-
-            <Bar
-                Content={
-                    <>
-                        <h3 className="title">
-                            Post Something To The world ...
-                        </h3>
-                        <textarea
-                            ref={postInput}
-                            value={postContent}
-                            onChange={e => {
-                                const val = e.target.value;
-                                if (val.length <= maxPostContentLength) {
-                                    setPostContent(val);
-                                }
-                            }}
-                            maxLength={maxPostContentLength + 1}
-                            placeholder="Enter Your Message"
-                            className="composer"
-                            
-                        ></textarea>
-                        <span
-                            className={
-                                isMaxContentHitted()
-                                    ? "text-red-500 font-bold counter"
-                                    : "text-white counter"
-                            }
-                        >
-                            {isMaxContentHitted()
-                                ? `Max: ${maxPostContentLength}`
-                                : `Remain ${
-                                      maxPostContentLength - postContent.length
-                                  }`}
-                        </span>
-
-                        <ImagePicker onSelect={fl => setPostImage(fl)} />
-
-                        <input
-                            value={authorName}
-                            onChange={e => {
-                                const v = e.target.value;
-                                if (v.length <= maxAuthorName) {
-                                    setAuthorName(v);
-                                    e.target.style.borderColor = "white";
-                                } else {
-                                    e.target.style.borderColor = "red";
-                                }
-                            }}
-                            type="text"
-                            className="authorInput w-[60%] p-2 self-start text-[.8rem] m-[1rem] mx-[2rem]"
-                            placeholder="Enter Author Name, optional..."
+            <div className="app-shell">
+                <header className="header">
+                    <span className="appName">{appName}</span>
+                    <nav className="navs">
+                        <Button
+                            name="post"
+                            click={() => setCurrentBar("post")}
                         />
-                        {postContent.length < maxPostContentLength &&
-                        authorName.length < maxAuthorName &&
-                        !posting ? (
-                            <button
-                                className={
-                                    postContent !== "" && authorName !== ""
-                                        ? "postBtn clickable"
-                                        : "hidden"
-                                }
-                                onClick={makePost}
-                            >
-                                Make Post
-                            </button>
-                        ) : null}
+                        <Button
+                            name="composer"
+                            click={() => setCurrentBar("composer")}
+                        />
+                        <Button
+                            name="Go Home"
+                            click={() => {
+                                location.href = endpoints.homePage;
+                            }}
+                        />
+                    </nav>
+                </header>
 
-                        <div
-                            className={
-                                posting ? "loadingBg" : "loadingBg hidden"
-                            }
-                        >
-                            <Spinner content="Making Post 📬" />
-                        </div>
-                    </>
-                }
-                name="composer"
-            />
+                <main className="main">
+                    <Bar
+                        name="post"
+                        Content={
+                            <>
+                                <div className="section-head">
+                                    <h3 className="title">Post</h3>
+                                </div>
+                                <div className="posts" ref={postBar}>
+                                    {posts.length ? (
+                                        posts.map((p, i) => (
+                                            <Post
+                                                key={p._id || i}
+                                                post={p}
+                                                setPosts={setPosts}
+                                            />
+                                        ))
+                                    ) : (
+                                        <div className="empty-state">
+                                            <span className="none">
+                                                Wait While Post Load ⛔
+                                            </span>
+                                            <Spinner loading />
+                                        </div>
+                                    )}
+                                </div>
+
+                                {postScrolledEnd || isLargeScreen ? (
+                                    <button
+                                        onClick={() => fetchPost()}
+                                        className={
+                                            !loadingPost
+                                                ? "loading-btn clickable"
+                                                : "loading-btn loading-btn--inactive"
+                                        }
+                                        disabled={loadingPost}
+                                    >
+                                        {!loadingPost
+                                            ? "Load More"
+                                            : "Loading More..."}
+                                    </button>
+                                ) : null}
+                            </>
+                        }
+                    />
+
+                    <Bar
+                        name="composer"
+                        Content={
+                            <>
+                                <div className="section-head">
+                                    <h3 className="title">
+                                        Post Something To The world ...
+                                    </h3>
+                                </div>
+
+                                <div className="composer-box">
+                                    <textarea
+                                        ref={postInput}
+                                        value={postContent}
+                                        onChange={e => {
+                                            const val = e.target.value;
+                                            if (
+                                                val.length <=
+                                                maxPostContentLength
+                                            ) {
+                                                setPostContent(val);
+                                            }
+                                        }}
+                                        maxLength={maxPostContentLength + 1}
+                                        placeholder="Enter Your Message"
+                                        className="composer"
+                                    />
+
+                                    <div className="composer-meta">
+                                        <span
+                                            className={
+                                                isMaxContentHitted()
+                                                    ? "counter counter--max"
+                                                    : "counter"
+                                            }
+                                        >
+                                            {isMaxContentHitted()
+                                                ? `Max: ${maxPostContentLength}`
+                                                : `Remain ${
+                                                      maxPostContentLength -
+                                                      postContent.length
+                                                  }`}
+                                        </span>
+                                    </div>
+
+                                    <ImagePicker
+                                        onSelect={fl => setPostImage(fl)}
+                                    />
+
+                                    <input
+                                        value={authorName}
+                                        onChange={e => {
+                                            const v = e.target.value;
+                                            if (v.length <= maxAuthorName) {
+                                                setAuthorName(v);
+                                                e.target.style.borderColor =
+                                                    "var(--border)";
+                                            } else {
+                                                e.target.style.borderColor =
+                                                    "var(--danger)";
+                                            }
+                                        }}
+                                        type="text"
+                                        className="authorInput"
+                                        placeholder="Enter Author Name, optional..."
+                                    />
+
+                                    {postContent.length <
+                                        maxPostContentLength &&
+                                    authorName.length < maxAuthorName &&
+                                    !posting ? (
+                                        <button
+                                            className={
+                                                postContent !== "" &&
+                                                authorName !== ""
+                                                    ? "postBtn clickable"
+                                                    : "hidden"
+                                            }
+                                            onClick={makePost}
+                                        >
+                                            Make Post
+                                        </button>
+                                    ) : null}
+                                </div>
+
+                                <div
+                                    className={
+                                        posting
+                                            ? "loadingBg"
+                                            : "loadingBg hidden"
+                                    }
+                                >
+                                    <Spinner content="Making Post 📬" />
+                                </div>
+                            </>
+                        }
+                    />
+                </main>
+            </div>
         </currentBarContext.Provider>
     );
 };
