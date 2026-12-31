@@ -22,281 +22,263 @@ body {
 }
 
 @layer base {
-    body {
-        @apply md:text-[1.5rem];
-    }
+    body { @apply md:text-[1.5rem]; }
 
     .appName {
-        @apply font-bold text-white capitalize text-2xl text-red-300
-               [animation:shine_1s_0s_infinite] md:text-[3rem];
+        @apply font-bold text-white capitalize text-2xl text-red-300 [animation:shine_1s_0s_infinite] md:text-[3rem];
     }
-
     .nav {
-        @apply rounded-lg p-1 font-bold text-white border-[2px] border-white
-               px-4 transition duration-300
-               active:text-black active:bg-white
-               md:p-3 md:w-[200px] md:text-[2.2rem];
+        @apply rounded-lg p-1 font-bold text-white border-[2px] border-white px-4 md:p-3 md:w-[200px] md:text-[2.2rem] active:text-black active:bg-white;
     }
-
-    .nav--active {
-        @apply bg-white text-black;
-    }
-
     .bar {
-        @apply w-full h-full flex-col items-center gap-y-2
-               [overflow-y:scroll] md:mt-[6rem];
+        @apply w-full h-full flex flex-col items-center gap-y-2 mt-[4rem] [overflow-y:scroll] md:mt-[20rem];
     }
-
-    .bar--active {
-        @apply flex;
-    }
-
     .title {
         @apply text-[1.5rem] font-bold text-amber-300 md:text-[3rem];
     }
-
     .header {
-        @apply self-center w-full flex flex-col items-start px-3 gap-x-[.2rem]
-               bg-black fixed top-0 mt-3 md:mt-[1.5rem] md:gap-y-[2rem]
-               md:w-[90%] z-10;
+        @apply self-center w-full flex flex-col items-start px-3 gap-x-[.2rem] bg-black fixed top-0 mt-3 md:mt-[1.5rem] md:gap-y-[2rem] md:w-[90%] z-10;
     }
-
     .navs {
-        @apply flex w-full items-center justify-between z-[5] p-3 gap-x-2;
+        @apply flex w-full items-center justify-between z-[5] p-3;
     }
+    .active-nav { @apply bg-white text-black; }
 
-    .active-nav {
-        @apply bg-white text-black;
+    .composer, .authorInput {
+        @apply bg-transparent border-[2px] rounded-md p-2 text-white w-[90%] outline-0 transition-[all_.5s_0s] md:p-3;
     }
-
-    .composer,
     .authorInput {
-        @apply bg-transparent border-[2px] rounded-md p-2 text-white
-               w-[90%] outline-0 transition-[all_.5s_0s] md:p-3;
+        @apply w-[60%] p-2 self-start text-[.8rem] m-[1rem] mx-[2rem] md:text-[2rem] md:my-[2rem];
     }
-
-    .authorInput {
-        @apply w-[60%] p-2 self-start text-[.8rem] m-[1rem] mx-[2rem]
-               md:text-[2rem] md:my-[2rem];
-    }
-
     .composer {
-        @apply [min-height:100px] [box-sizing:border-box]
-               md:text-[2rem] md:m-[1rem];
+        @apply [min-height:100px] [box-sizing:border-box] md:text-[2rem] md:m-[1rem];
     }
-
-    .composer:focus {
-        @apply bg-gray-800 [transform:scaleY(105%)];
-    }
-
+    .composer:focus { @apply bg-gray-500 [transform:scaleY(105%)]; }
     .counter {
-        @apply transition duration-300 text-[1rem] font-bold
-               text-gray-500 text-left w-[90%]
-               md:text-[1.5rem] md:mb-[2rem];
+        @apply transition duration-300 text-[1rem] font-bold text-gray-500 text-left w-[90%] md:text-[1.5rem] md:mb-[2rem];
     }
-
-    .counter--max {
-        @apply text-red-400;
-    }
-
     .imagePicker {
-        @apply w-[80%] [min-height:200px] [max-height:300px] rounded-md
-               [border:2px_dotted_white] p-2 flex items-center justify-center
-               font-bold md:text-[1.5rem] md:my-[1rem]
-               md:[min-height:300px] md:[max-height:800px] md:w-[60%];
+        @apply w-[80%] [min-height:200px] [max-height:300px] rounded-md [border:2px_dotted_white] p-2 flex items-center justify-center font-bold md:text-[1.5rem] md:my-[1rem] md:[min-height:300px] md:[max-height:800px] md:w-[60%];
     }
-
-    .imagePicker__hint {
-        @apply text-gray-300;
-    }
-
     .fileInput { display: none; }
-
-    .clickable {
-        @apply transition duration-300 active:[transform:scale(.9)] cursor-pointer;
-    }
-
-    .imagePicker .image {
-        @apply w-full h-full relative transition duration-300;
-    }
-
+    .clickable { @apply transition duration-300 active:[transform:scale(.9)]; }
+    .imagePicker .image { @apply w-full h-full relative transition duration-300; }
     .image { @apply [border-radius:inherit]; }
     .loading-image { @apply bg-gray-500; }
-    .error-image   { @apply bg-red-300; }
-
+    .error-image { @apply bg-red-300; }
     .postBtn {
-        @apply bg-green-500 p-2 text-black font-bold rounded-lg border-0
-               w-[40%] active:bg-green-300
-               md:text-[2rem] md:mt-[3rem];
+        @apply bg-green-500 p-2 text-black font-bold rounded-lg border-0 w-[40%] active:bg-green-300 md:text-[2rem] md:mt-[3rem];
     }
-
     .loadingBg {
-        @apply absolute w-full h-full bg-[rgba(0,0,0,0.5)]
-               [backdrop-filter:blur(2px)]
-               flex flex-col items-center justify-center z-50;
+        @apply absolute w-full h-full bg-[rgba(0,0,0,0.5)] [backdrop-filter:blur(2px)] flex flex-col items-center justify-center;
     }
-
-    .spinner-wrap {
-        @apply flex flex-col items-center gap-y-2;
-    }
-
     .spinner {
-        @apply w-[30px] h-[30px] rounded-full border-transparent
-               [border-top:2px_solid_white] animate-spin inline-block;
+        @apply w-[30px] h-[30px] rounded-full border-transparent [border-top:2px_solid_white] animate-spin inline-block;
     }
-
-    .spinner-text {
-        @apply text-white font-bold text-[.9rem] md:text-[1.5rem];
-    }
-
     .posts {
-        @apply w-[95%] flex flex-col items-center gap-y-5 text-white
-               [overflow-y:scroll] h-full
-               md:grid md:grid-cols-2 md:items-start md:gap-[1rem]
-               md:auto-rows-auto md:h-auto pb-[8rem];
+        @apply w-[95%] flex flex-col items-center gap-y-5 text-white [overflow-y:scroll] md:flex-none h-full md:grid md:grid-cols-2 md:items-start md:mt-[3rem] md:gap-[1rem] md:auto-rows-auto md:h-auto pb-[8rem];
     }
-
-    /* ---------- new post card ---------- */
-    .post-card {
-        @apply w-full p-3 rounded-lg border-[1px] border-white h-auto
-               flex flex-col relative [opacity:0] top-[-100px]
-               animate-[postInit_.2s_0s_forwards] gap-y-[.5rem]
-               md:w-[95%] md:[min-height:300px] md:items-start
-               md:justify-around md:gap-y-[1rem]
-               bg-white/[.03] hover:bg-white/[.06]
-               transition-colors duration-300;
-    }
-
-    .post-card--blur {
-        @apply [filter:blur(10px)];
-    }
-
-    .post-card__head {
-        @apply w-full flex items-center justify-between;
-    }
-
-    .post-card__author {
-        @apply font-bold text-white text-xl md:text-3xl md:ml-[1rem];
-    }
-
-    .post-card__copy {
-        @apply text-gray-200 font-bold text-sm md:text-3xl
-               px-2 rounded active:bg-[rgba(255,255,255,.3)];
-    }
-
-    .post-card__media {
-        @apply w-full flex justify-center;
-    }
-
-    .post-card__content {
-        @apply text-gray-300 text-[.9rem] p-3
-               active:bg-[rgba(255,255,255,.3)] w-full
-               md:text-xl [max-height:350px] [overflow-y:scroll]
-               md:[max-height:650px] whitespace-pre-wrap break-words;
-    }
-
-    .post-card__feet {
-        @apply flex items-center justify-between w-[95%] self-end
-               md:text-xl gap-x-2;
-    }
-
-    .post-card__date {
-        @apply font-bold text-sm text-gray-400 md:text-xl;
-    }
-
-    .post-card__reactions {
-        @apply flex items-center gap-x-3;
-    }
-
-    .reaction {
-        @apply font-bold text-[1.2rem] md:text-[1.5rem]
-               px-2 rounded transition duration-300
-               active:[transform:scale(.9)];
-    }
-
-    .reaction--like    { @apply text-pink-400; }
-    .reaction--dislike { @apply text-gray-400; }
-
-    /* ---------- kept for compatibility ---------- */
     .post {
-        @apply w-full p-3 rounded-lg border-[1px] border-white h-auto
-               flex flex-col relative [opacity:0] top-[-100px]
-               animate-[postInit_.2s_0s_forwards] gap-y-[.5rem]
-               md:w-[95%] md:[min-height:300px] md:items-start
-               md:justify-around md:gap-y-[1rem];
+        @apply w-full p-3 rounded-lg border-[1px] border-white h-auto flex flex-col relative [opacity:0] top-[-100px] animate-[postInit_.2s_0s_forwards] gap-y-[.5rem] md:w-[95%] md:[min-height:300px] md:items-start md:justify-around md:gap-y-[1rem];
     }
-
-    .post .head {
-        @apply w-full flex items-center justify-between;
-    }
-
-    .post .head .copy {
-        @apply text-gray-200 font-bold text-sm md:text-3xl
-               active:bg-[rgba(255,255,255,.3)];
-    }
-
-    .post .author {
-        @apply font-bold text-white text-xl md:text-3xl md:ml-[1rem];
-    }
-
+    .post .head { @apply w-full flex items-center justify-between; }
+    .post .head .copy { @apply text-gray-200 font-bold text-sm md:text-3xl active:bg-[rgba(255,255,255,.3)]; }
+    .post .author { @apply font-bold text-white text-xl md:text-3xl md:ml-[1rem]; }
     .post .content {
-        @apply text-gray-300 text-[.9rem] p-3
-               active:bg-[rgba(255,255,255,.3)] w-full
-               md:text-xl [max-height:350px] [overflow-y:scroll]
-               md:[max-height:650px];
+        @apply text-gray-300 text-[.9rem] p-3 active:bg-[rgba(255,255,255,.3)] w-full md:text-xl [max-height:350px] [overflow-y:scroll] md:[max-height:650px];
     }
-
     .post .image {
-        @apply my-3 relative [min-height:200px] [max-height:600px]
-               w-[90%] self-center border-0 md:[max-height:500px];
+        @apply my-3 relative [min-height:200px] [max-height:600px] w-[90%] self-center border-0 md:[max-height:500px];
     }
-
-    .post .date {
-        @apply font-bold text-sm text-gray-400 md:text-xl;
-    }
-
-    .post .feet {
-        @apply flex items-center justify-between w-[90%] self-end md:text-xl;
-    }
-
-    .post .likes,
-    .post .dislikes {
-        @apply font-bold text-[1.2rem] md:text-[1.5rem];
-    }
-
+    .post .date { @apply font-bold text-sm text-gray-400 md:text-xl; }
+    .post .feet { @apply flex items-center justify-between w-[90%] self-end md:text-xl; }
+    .post .likes, .post .dislikes { @apply font-bold text-[1.2rem] md:text-[1.5rem]; }
     .none {
-        @apply w-screen text-red-500 text-center flex items-center
-               justify-center gap-x-[1rem] font-bold text-xl md:text-4xl;
+        @apply w-screen text-red-500 text-center flex items-center justify-center gap-x-[1rem] absolute self-center mt-[50%] font-bold text-xl md:text-4xl md:mt-[50%];
     }
-
-    .blured {
-        @apply [filter:blur(10px)];
-    }
-
-    .empty-state {
-        @apply w-full flex flex-col items-center justify-center gap-y-4
-               py-16 text-gray-400;
-    }
-
-    .break-text {
-        word-break: break-all;
-        overflow-wrap: anywhere;
-        @apply whitespace-pre-line;
-    }
-
+    .blured { @apply [filter:blur(10px)]; }
+    .break-text { word-break: break-all; overflow-wrap: anywhere; @apply whitespace-pre-line; }
     .loading-btn {
-        @apply w-[70%] p-2 bg-white font-bold capitalize text-black
-               rounded-md bottom-0 active:bg-black active:text-white
-               md:text-2xl m-0 mt-4;
+        @apply w-[70%] p-2 bg-white font-bold capitalize text-black rounded-md absolute bottom-0 active:bg-black active:text-white md:text-2xl m-0;
     }
+    .inactive { pointer-events: none; @apply text-gray-500; }
+}
 
-    .loading-btn--inactive {
-        pointer-events: none;
-        @apply text-gray-500;
+/* =========================================================
+   MODERN POLISH — plain CSS (no @apply), safe overrides
+   ========================================================= */
+
+/* Header glassy bar */
+.header {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 0.5rem;
+}
+
+/* Nav pills */
+.nav {
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.nav:hover { background: rgba(255,255,255,0.08); }
+.active-nav {
+    background: linear-gradient(135deg, #ffffff, #d1d5db);
+    color: #000;
+    box-shadow: 0 6px 18px -8px rgba(255,255,255,0.6);
+}
+
+/* App name */
+.appName {
+    text-shadow: 0 0 18px rgba(252, 165, 165, 0.45);
+}
+
+/* Post cards */
+.post {
+    background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+    border-color: rgba(255,255,255,0.14) !important;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 30px -18px rgba(0,0,0,0.9);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.post:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.3) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+}
+
+/* Post author + copy pill */
+.post .author { letter-spacing: 0.01em; }
+.post .head .copy {
+    background: rgba(255,255,255,0.1);
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem !important;
+    transition: background 0.15s ease;
+}
+.post .head .copy:hover { background: rgba(255,255,255,0.2); }
+
+/* Post content */
+.post .content {
+    line-height: 1.6;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* Reactions */
+.post .feet {
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.post .likes, .post .dislikes {
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.07);
+    font-size: 1rem !important;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.post .likes:hover { background: rgba(255, 92, 122, 0.22); color: #ff8aa1; }
+.post .dislikes:hover { background: rgba(160, 174, 192, 0.22); color: #cbd5e1; }
+.post .likes:active, .post .dislikes:active { transform: scale(0.92); }
+
+/* Post image */
+.post .image {
+    border-radius: 12px;
+    object-fit: cover;
+    background: rgba(255,255,255,0.06);
+}
+
+/* Composer */
+.composer, .authorInput {
+    border-color: rgba(255,255,255,0.2) !important;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.composer:focus, .authorInput:focus {
+    border-color: #93c5fd !important;
+    box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.2);
+    background: rgba(255,255,255,0.07);
+    transform: none !important;
+}
+
+/* Image picker */
+.imagePicker {
+    border-radius: 12px;
+    border-color: rgba(255,255,255,0.3) !important;
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.imagePicker:hover {
+    border-color: rgba(147, 197, 253, 0.7) !important;
+    background: rgba(147, 197, 253, 0.08);
+}
+
+/* Post button */
+.postBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+    color: #fff !important;
+    border-radius: 9999px !important;
+    padding: 0.7rem 1.6rem !important;
+    box-shadow: 0 8px 22px -10px rgba(34, 197, 94, 0.8);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.postBtn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(34,197,94,1); }
+.postBtn:active { background: #15803d !important; transform: translateY(0); }
+
+/* Load more */
+.loading-btn {
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.95);
+    color: #000;
+    padding: 0.6rem 1.4rem;
+    box-shadow: 0 8px 20px -12px rgba(255,255,255,0.6);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+.loading-btn:hover { transform: translateY(-1px); background: #fff; }
+
+/* Loading overlay */
+.loadingBg {
+    position: fixed !important;
+    inset: 0;
+    background: rgba(0,0,0,0.65) !important;
+    backdrop-filter: blur(6px);
+    z-index: 50;
+}
+
+/* Spinner */
+.spinner {
+    border-width: 3px !important;
+    border-top-color: #fff !important;
+    border-color: rgba(255,255,255,0.18);
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+    .header {
+        padding-bottom: 0.4rem;
     }
-
-    .inactive {
-        pointer-events: none;
-        @apply text-gray-500;
+    .navs {
+        gap: 0.4rem;
+    }
+    .nav {
+        flex: 1;
+        text-align: center;
+        font-size: 0.85rem !important;
+        padding: 0.45rem 0.6rem !important;
+    }
+    .post {
+        padding: 0.85rem;
+    }
+    .post .feet {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+    .postBtn {
+        width: 80% !important;
     }
 }
