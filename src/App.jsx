@@ -186,23 +186,13 @@ const CSS = `
     z-index: 20;
 }
 
-.sp-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
+.sp-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
 .sp-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 34px; height: 34px; border-radius: 10px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 1rem;
-    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 1rem; color: #fff;
     box-shadow: 0 8px 22px -10px rgba(108,140,255,0.95);
     flex: 0 0 auto;
 }
@@ -218,12 +208,7 @@ const CSS = `
     white-space: nowrap;
 }
 
-.sp-navs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-}
+.sp-navs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 .sp-nav {
     border: 1px solid var(--border);
@@ -238,11 +223,7 @@ const CSS = `
     cursor: pointer;
     white-space: nowrap;
 }
-.sp-nav:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
-    background: var(--bg-2);
-}
+.sp-nav:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-2); }
 .sp-nav.active-nav {
     color: #fff;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -254,7 +235,8 @@ const CSS = `
 .sp-likes:focus-visible,
 .sp-dislikes:focus-visible,
 .sp-postBtn:focus-visible,
-.sp-loading-btn:focus-visible {
+.sp-loading-btn:focus-visible,
+.sp-lightbox__close:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -294,11 +276,7 @@ const CSS = `
     letter-spacing: 0.2px;
 }
 
-.sp-subtitle {
-    font-size: 0.78rem;
-    color: var(--text-faint);
-    font-weight: 500;
-}
+.sp-subtitle { font-size: 0.78rem; color: var(--text-faint); font-weight: 500; }
 
 /* ---------- Posts Grid (1 / 2 / 3 columns) ---------- */
 .sp-posts {
@@ -315,21 +293,13 @@ const CSS = `
     scrollbar-color: var(--border-strong) transparent;
 }
 .sp-posts::-webkit-scrollbar { width: 8px; }
-.sp-posts::-webkit-scrollbar-thumb {
-    background: var(--border-strong);
-    border-radius: 999px;
-}
+.sp-posts::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
 @media (min-width: 768px) {
-    .sp-posts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
+    .sp-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 @media (min-width: 1400px) {
-    .sp-posts {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .sp-posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- Post Card ---------- */
@@ -349,65 +319,35 @@ const CSS = `
     animation: spPostIn .28s ease forwards;
     transition: border-color .18s ease, transform .18s ease;
 }
-.sp-post:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-}
+.sp-post:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .sp-post.blured { filter: blur(10px); }
 
-@keyframes spPostIn {
-    to { opacity: 1; transform: translateY(0); }
-}
+@keyframes spPostIn { to { opacity: 1; transform: translateY(0); } }
 
 .sp-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-width: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; min-width: 0;
 }
-
-.sp-author-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
+.sp-author-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
 .sp-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    width: 32px; height: 32px; border-radius: 50%;
     background: linear-gradient(135deg, rgba(108,140,255,0.35), rgba(168,85,247,0.35));
     border: 1px solid var(--border-strong);
-    display: grid;
-    place-items: center;
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #fff;
-    flex: 0 0 auto;
-    text-transform: uppercase;
+    display: grid; place-items: center;
+    font-size: 0.78rem; font-weight: 800; color: #fff;
+    flex: 0 0 auto; text-transform: uppercase;
 }
 
 .sp-author {
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-weight: 700; font-size: 0.92rem; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .sp-copy {
-    border: none;
-    background: var(--accent-soft);
-    color: #a9bcff;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background .18s ease;
+    border: none; background: var(--accent-soft); color: #a9bcff;
+    font-size: 0.72rem; font-weight: 600; padding: 5px 10px;
+    border-radius: 999px; cursor: pointer; transition: background .18s ease;
     flex: 0 0 auto;
 }
 .sp-copy:hover { background: rgba(108,140,255,0.28); }
@@ -421,25 +361,19 @@ const CSS = `
     max-height: 420px;
 }
 .sp-media .image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; border-radius: inherit;
+    cursor: zoom-in;
+    transition: transform .25s ease;
 }
+.sp-media .image:hover { transform: scale(1.02); }
 .sp-media .loading-image { opacity: .55; filter: blur(2px); }
 .sp-media .error-image { opacity: .35; }
 
 .sp-content {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: var(--text);
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
+    font-size: 0.92rem; line-height: 1.65; color: var(--text);
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    cursor: pointer; padding: 11px 12px; border-radius: var(--radius-sm);
     background: rgba(0,0,0,0.24);
     border: 1px solid rgba(255,255,255,0.04);
     transition: background .18s ease;
@@ -447,47 +381,20 @@ const CSS = `
 .sp-content:hover { background: rgba(0,0,0,0.34); }
 
 .sp-feet {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding-top: 10px; border-top: 1px solid var(--border);
     margin-top: auto;
 }
-.sp-date {
-    font-size: 0.72rem;
-    color: var(--text-faint);
-    white-space: nowrap;
+.sp-date { font-size: 0.72rem; color: var(--text-faint); white-space: nowrap; }
+.sp-reactions { display: flex; gap: 8px; flex: 0 0 auto; }
+.sp-likes, .sp-dislikes {
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-dim); font-size: 0.78rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .18s ease; white-space: nowrap;
 }
-.sp-reactions {
-    display: flex;
-    gap: 8px;
-    flex: 0 0 auto;
-}
-.sp-likes,
-.sp-dislikes {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text-dim);
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all .18s ease;
-    white-space: nowrap;
-}
-.sp-likes:hover {
-    color: var(--like);
-    border-color: rgba(255,92,122,0.55);
-    background: rgba(255,92,122,0.12);
-}
-.sp-dislikes:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
-    background: var(--bg-2);
-}
+.sp-likes:hover { color: var(--like); border-color: rgba(255,92,122,0.55); background: rgba(255,92,122,0.12); }
+.sp-dislikes:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-2); }
 
 /* ---------- Shimmer Skeleton ---------- */
 .sp-skeleton {
@@ -496,268 +403,178 @@ const CSS = `
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    overflow: hidden;
-    position: relative;
+    display: flex; flex-direction: column; gap: 12px;
+    overflow: hidden; position: relative;
 }
 .sp-skeleton::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+    content: ""; position: absolute; inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.07),
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
     animation: spShimmer 1.35s infinite;
 }
-@keyframes spShimmer {
-    100% { transform: translateX(100%); }
-}
+@keyframes spShimmer { 100% { transform: translateX(100%); } }
 .sp-sk-row { display: flex; align-items: center; gap: 10px; }
-.sp-sk-line {
-    height: 12px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.08);
-}
-.sp-sk-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.09);
-    flex: 0 0 auto;
-}
-.sp-sk-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-sm);
-    background: rgba(255,255,255,0.07);
-}
-.sp-sk-w40 { width: 40%; }
-.sp-sk-w60 { width: 60%; }
-.sp-sk-w80 { width: 80%; }
-.sp-sk-w25 { width: 25%; }
+.sp-sk-line { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.08); }
+.sp-sk-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.09); flex: 0 0 auto; }
+.sp-sk-media { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: rgba(255,255,255,0.07); }
+.sp-sk-w40 { width: 40%; } .sp-sk-w60 { width: 60%; }
+.sp-sk-w80 { width: 80%; } .sp-sk-w25 { width: 25%; }
 
 /* ---------- Load More / Infinite Sentinel ---------- */
 .sp-loading-btn {
-    align-self: center;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-2);
-    color: var(--text);
-    font-size: 0.84rem;
-    font-weight: 600;
-    padding: 10px 24px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all .18s ease;
-    flex: 0 0 auto;
+    align-self: center; border: 1px solid var(--border-strong);
+    background: var(--bg-2); color: var(--text);
+    font-size: 0.84rem; font-weight: 600; padding: 10px 24px;
+    border-radius: 999px; cursor: pointer; transition: all .18s ease; flex: 0 0 auto;
 }
-.sp-loading-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-}
-.sp-loading-btn.inactive {
-    opacity: .55;
-    pointer-events: none;
-}
+.sp-loading-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.sp-loading-btn.inactive { opacity: .55; pointer-events: none; }
 
 .sp-end {
-    grid-column: 1 / -1;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--text-faint);
-    padding: 14px 0 6px;
+    grid-column: 1 / -1; text-align: center;
+    font-size: 0.8rem; color: var(--text-faint); padding: 14px 0 6px;
 }
 
 /* ---------- Empty State ---------- */
 .sp-empty {
     grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 64px 16px;
-    color: var(--text-dim);
-    font-weight: 600;
-    font-size: 0.92rem;
-    text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 64px 16px; color: var(--text-dim);
+    font-weight: 600; font-size: 0.92rem; text-align: center;
 }
 
 /* ---------- Composer ---------- */
 .sp-composer-wrap {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 4px 4px 32px;
-    display: flex;
-    justify-content: center;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding: 4px 4px 32px; display: flex; justify-content: center;
 }
 .sp-composer-box {
-    width: 100%;
-    max-width: 780px;
-    height: fit-content;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    width: 100%; max-width: 780px; height: fit-content;
+    display: flex; flex-direction: column; gap: 12px;
     background: linear-gradient(180deg, var(--card), var(--bg-2));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: clamp(14px, 2vw, 22px);
-    box-shadow: var(--shadow);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow);
 }
-
 .sp-composer, .sp-authorInput {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: var(--card-2);
-    color: var(--text);
-    border-radius: var(--radius-sm);
-    padding: 14px;
-    font-size: 0.94rem;
-    line-height: 1.6;
-    font-family: inherit;
-    outline: none;
+    width: 100%; border: 1px solid var(--border); background: var(--card-2);
+    color: var(--text); border-radius: var(--radius-sm); padding: 14px;
+    font-size: 0.94rem; line-height: 1.6; font-family: inherit; outline: none;
     transition: border-color .18s ease, box-shadow .18s ease;
 }
-.sp-composer {
-    min-height: 110px;
-    resize: vertical;
+.sp-composer { min-height: 110px; resize: vertical; }
+.sp-composer::placeholder, .sp-authorInput::placeholder { color: var(--text-faint); }
+.sp-composer:focus, .sp-authorInput:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.sp-composer::placeholder,
-.sp-authorInput::placeholder { color: var(--text-faint); }
-.sp-composer:focus,
-.sp-authorInput:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+.sp-composer.invalid, .sp-authorInput.invalid {
+    border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,0.18);
 }
-.sp-composer.invalid,
-.sp-authorInput.invalid {
-    border-color: var(--danger);
-    box-shadow: 0 0 0 3px rgba(239,68,68,0.18);
-}
-
-.sp-counter {
-    align-self: flex-end;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text-faint);
-}
+.sp-counter { align-self: flex-end; font-size: 0.74rem; font-weight: 600; color: var(--text-faint); }
 .sp-counter.counter-max { color: var(--danger); }
 
 .sp-imagePicker {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 110px;
-    border: 1.5px dashed var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--card-2);
-    color: var(--text-dim);
-    cursor: pointer;
-    transition: all .18s ease;
-    overflow: hidden;
-    font-weight: 600;
-    font-size: 0.86rem;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 110px; border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--card-2);
+    color: var(--text-dim); cursor: pointer; transition: all .18s ease;
+    overflow: hidden; font-weight: 600; font-size: 0.86rem;
 }
-.sp-imagePicker:hover {
-    border-color: var(--accent);
-    color: #a9bcff;
-    background: var(--accent-soft);
-}
-.sp-imagePicker .image {
-    max-height: 240px;
-    width: 100%;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-}
+.sp-imagePicker:hover { border-color: var(--accent); color: #a9bcff; background: var(--accent-soft); }
+.sp-imagePicker .image { max-height: 240px; width: 100%; object-fit: cover; border-radius: var(--radius-sm); }
 .sp-fileInput { display: none; }
 
 .sp-postBtn {
-    align-self: flex-end;
-    border: none;
+    align-self: flex-end; border: none;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 12px 28px;
-    border-radius: 999px;
-    cursor: pointer;
+    color: #fff; font-size: 0.9rem; font-weight: 700;
+    padding: 12px 28px; border-radius: 999px; cursor: pointer;
     box-shadow: 0 8px 22px -10px rgba(108,140,255,0.95);
     transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
 }
-.sp-postBtn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px -10px rgba(108,140,255,1);
-}
+.sp-postBtn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(108,140,255,1); }
 .sp-postBtn:active { transform: translateY(0); }
-.sp-postBtn:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    transform: none;
-}
+.sp-postBtn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
 /* ---------- Global Loading Overlay ---------- */
 .sp-loadingBg {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: rgba(5,8,15,0.74);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; background: rgba(5,8,15,0.74);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .sp-loadingBg.hidden { display: none; }
 
 .sp-spinner {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 3px solid var(--border-strong);
-    border-top-color: var(--accent);
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid var(--border-strong); border-top-color: var(--accent);
     animation: spSpin .8s linear infinite;
 }
 @keyframes spSpin { to { transform: rotate(360deg); } }
-
-.sp-spinner-content {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--text);
-}
+.sp-spinner-content { font-size: 0.84rem; font-weight: 600; color: var(--text); }
 
 .clickable { cursor: pointer; }
 .hidden { display: none; }
 
+/* ---------- Lightbox (full-screen image viewer) ---------- */
+.sp-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: clamp(12px, 4vw, 48px);
+    animation: spFadeIn .2s ease forwards;
+    cursor: zoom-out;
+}
+@keyframes spFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.sp-lightbox__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 24px 70px -20px rgba(0,0,0,0.9);
+    cursor: default;
+    animation: spZoomIn .24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes spZoomIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.sp-lightbox__close {
+    position: absolute;
+    top: clamp(10px, 3vw, 24px);
+    right: clamp(10px, 3vw, 24px);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(17, 24, 39, 0.85);
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+    z-index: 2;
+}
+.sp-lightbox__close:hover { background: rgba(239, 68, 68, 0.85); transform: scale(1.05); }
+
 /* ---------- Responsive (Mobile) ---------- */
 @media (max-width: 640px) {
-    .sp-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 10px 2px;
-    }
+    .sp-header { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 2px; }
     .sp-navs { width: 100%; }
-    .sp-nav {
-        flex: 1;
-        text-align: center;
-        padding: 8px 10px;
-        font-size: 0.78rem;
-    }
+    .sp-nav { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.78rem; }
     .sp-post { padding: 14px; }
-    .sp-feet {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
+    .sp-feet { flex-direction: column; align-items: flex-start; gap: 8px; }
     .sp-reactions { width: 100%; }
     .sp-likes, .sp-dislikes { flex: 1; text-align: center; }
     .sp-postBtn { align-self: stretch; text-align: center; }
@@ -769,10 +586,7 @@ const CSS = `
 const Bar = ({ Content, name }) => {
     const currentBar = useContext(currentBarContext);
     return (
-        <div
-            className="sp-bar"
-            style={{ display: name === currentBar ? "flex" : "none" }}
-        >
+        <div className="sp-bar" style={{ display: name === currentBar ? "flex" : "none" }}>
             {Content}
         </div>
     );
@@ -793,7 +607,7 @@ const Button = ({ name, click, content }) => {
     );
 };
 
-const Image = ({ src }) => {
+const Image = ({ src, onClick, zoom = false }) => {
     const [loaded, setLoaded] = useState(false);
     const [imgSrc, setImgSrc] = useState(src);
 
@@ -815,18 +629,64 @@ const Image = ({ src }) => {
     return (
         <img
             className={
-                loaded === true
+                (loaded === true
                     ? "image"
                     : loaded === "error"
                     ? "error-image image"
-                    : "loading-image image"
+                    : "loading-image image") + (zoom ? " zoomable" : "")
             }
             onLoad={() => setLoaded(true)}
             onError={() => setLoaded("error")}
+            onClick={onClick}
             src={imgSrc}
             alt=""
             loading="lazy"
         />
+    );
+};
+
+const Lightbox = ({ src, open, onClose, alt = "" }) => {
+    useEffect(() => {
+        if (!open) return;
+        const onKey = e => {
+            if (e.key === "Escape") onClose?.();
+        };
+        document.addEventListener("keydown", onKey);
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            document.body.style.overflow = prevOverflow;
+        };
+    }, [open, onClose]);
+
+    if (!open || !src) return null;
+
+    return (
+        <div
+            className="sp-lightbox"
+            role="dialog"
+            aria-modal="true"
+            onClick={onClose}
+        >
+            <button
+                type="button"
+                className="sp-lightbox__close"
+                onClick={e => {
+                    e.stopPropagation();
+                    onClose?.();
+                }}
+                aria-label="Close image"
+            >
+                ×
+            </button>
+            <img
+                className="sp-lightbox__img"
+                src={src}
+                alt={alt}
+                onClick={e => e.stopPropagation()}
+            />
+        </div>
     );
 };
 
@@ -898,9 +758,8 @@ const PostSkeleton = () => (
 
 const Post = ({ post, setPosts }) => {
     const { author, _id, image, createdAt, likes, dislikes } = post;
-    const [content, setcontent] = useState(() =>
-        shortenText(post.content, maxContentToShow)
-    );
+    const [content, setcontent] = useState(() => shortenText(post.content, maxContentToShow));
+    const [lightboxOpen, setLightboxOpen] = useState(false);
 
     useEffect(() => {
         setcontent(shortenText(post.content, maxContentToShow));
@@ -931,19 +790,15 @@ const Post = ({ post, setPosts }) => {
                                 p._id === _id
                                     ? {
                                           ...p,
-                                          likes: positive
-                                              ? (p.likes || 0) + 1
-                                              : p.likes,
-                                          dislikes: !positive
-                                              ? (p.dislikes || 0) + 1
-                                              : p.dislikes
+                                          likes: positive ? (p.likes || 0) + 1 : p.likes,
+                                          dislikes: !positive ? (p.dislikes || 0) + 1 : p.dislikes
                                       }
                                     : p
                             )
                         );
                     }
                 } catch {
-                    /* silent like failure */
+                    /* silent */
                 }
             }, timerDelay);
         },
@@ -957,9 +812,7 @@ const Post = ({ post, setPosts }) => {
         if (navigator.clipboard) {
             navigator.clipboard
                 .writeText(url)
-                .then(() =>
-                    alert("Post link copied to clipboard, share link to others")
-                )
+                .then(() => alert("Post link copied to clipboard, share link to others"))
                 .catch(() => alert("Failed to copy link"));
         }
     }, [_id]);
@@ -968,53 +821,65 @@ const Post = ({ post, setPosts }) => {
     const showImage = isValidImageSrc(image);
 
     return (
-        <article className={dislikes >= blurDislikes ? "sp-post blured" : "sp-post"}>
-            <div className="sp-head">
-                <div className="sp-author-wrap">
-                    <div className="sp-avatar">{initial}</div>
-                    <span className="sp-author">{author || "Anonymous"}</span>
+        <>
+            <article className={dislikes >= blurDislikes ? "sp-post blured" : "sp-post"}>
+                <div className="sp-head">
+                    <div className="sp-author-wrap">
+                        <div className="sp-avatar">{initial}</div>
+                        <span className="sp-author">{author || "Anonymous"}</span>
+                    </div>
+                    {navigator.clipboard && (
+                        <button type="button" onClick={copyPost} className="sp-copy clickable">
+                            copy 📍
+                        </button>
+                    )}
                 </div>
-                {navigator.clipboard && (
-                    <button
-                        type="button"
-                        onClick={copyPost}
-                        className="sp-copy clickable"
-                    >
-                        copy 📍
-                    </button>
+
+                {showImage && (
+                    <div className="sp-media">
+                        <Image
+                            src={image}
+                            zoom
+                            onClick={e => {
+                                e.stopPropagation();
+                                setLightboxOpen(true);
+                            }}
+                        />
+                    </div>
                 )}
-            </div>
 
-            {showImage && (
-                <div className="sp-media">
-                    <Image src={image} />
+                <div onClick={toggleContent} className="sp-content clickable">
+                    {content.text}
                 </div>
-            )}
 
-            <div onClick={toggleContent} className="sp-content clickable">
-                {content.text}
-            </div>
-
-            <div className="sp-feet">
-                <span className="sp-date">{formatTime(createdAt)}</span>
-                <div className="sp-reactions">
-                    <button
-                        type="button"
-                        onClick={() => likePost(true)}
-                        className="sp-likes clickable"
-                    >
-                        ♥️ {likes || 0}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => likePost(false)}
-                        className="sp-dislikes clickable"
-                    >
-                        👎 {dislikes || 0}
-                    </button>
+                <div className="sp-feet">
+                    <span className="sp-date">{formatTime(createdAt)}</span>
+                    <div className="sp-reactions">
+                        <button
+                            type="button"
+                            onClick={() => likePost(true)}
+                            className="sp-likes clickable"
+                        >
+                            ♥️ {likes || 0}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => likePost(false)}
+                            className="sp-dislikes clickable"
+                        >
+                            👎 {dislikes || 0}
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </article>
+            </article>
+
+            <Lightbox
+                src={image}
+                open={lightboxOpen}
+                onClose={() => setLightboxOpen(false)}
+                alt={`Post image by ${author || "Anonymous"}`}
+            />
+        </>
     );
 };
 
@@ -1047,14 +912,8 @@ const App = () => {
         const cleanContent = sanitizeText(postContent);
         const cleanAuthor = sanitizeText(authorName).slice(0, maxAuthorName);
 
-        if (!cleanContent.trim()) {
-            alert("Post content cannot be empty");
-            return;
-        }
-        if (!cleanAuthor.trim()) {
-            alert("Please enter an author name");
-            return;
-        }
+        if (!cleanContent.trim()) return alert("Post content cannot be empty");
+        if (!cleanAuthor.trim()) return alert("Please enter an author name");
 
         setPosting(true);
         const postData = {
@@ -1131,22 +990,18 @@ const App = () => {
 
     const throttledFetch = useCallback(() => {
         clearTimeout(fetchTimerRef.current);
-        fetchTimerRef.current = setTimeout(() => {
-            fetchPost();
-        }, timerDelay);
+        fetchTimerRef.current = setTimeout(() => fetchPost(), timerDelay);
     }, [fetchPost]);
 
     useEffect(() => {
         localStorage.setItem("authorName", sanitizeText(authorName).slice(0, maxAuthorName));
     }, [authorName]);
 
-    /* Initial load */
     useEffect(() => {
         fetchPost();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    /* Infinite scroll with IntersectionObserver */
     useEffect(() => {
         const root = postBar.current;
         const target = sentinelRef.current;
@@ -1164,7 +1019,6 @@ const App = () => {
         return () => observer.disconnect();
     }, [currentBar, loadingPost, hasMore, throttledFetch]);
 
-    /* Scroll fallback */
     const [postScrolledEnd, setPostScrolledEnd] = useState(false);
     useEffect(() => {
         if (!postBar.current) return;
@@ -1190,14 +1044,8 @@ const App = () => {
                             <span className="sp-appName">{appName.trim()}</span>
                         </div>
                         <nav className="sp-navs">
-                            <Button
-                                name="post"
-                                click={() => setCurrentBar("post")}
-                            />
-                            <Button
-                                name="composer"
-                                click={() => setCurrentBar("composer")}
-                            />
+                            <Button name="post" click={() => setCurrentBar("post")} />
+                            <Button name="composer" click={() => setCurrentBar("composer")} />
                             <Button
                                 name="Go Home"
                                 click={() => {
@@ -1215,25 +1063,17 @@ const App = () => {
                                     <div className="sp-bar-head">
                                         <h3 className="sp-title">Feed</h3>
                                         <span className="sp-subtitle">
-                                            {posts.length
-                                                ? `${posts.length} loaded`
-                                                : ""}
+                                            {posts.length ? `${posts.length} loaded` : ""}
                                         </span>
                                     </div>
 
                                     <div className="sp-posts" ref={postBar}>
                                         {showInitialSkeletons ? (
-                                            skeletons.map((_, i) => (
-                                                <PostSkeleton key={i} />
-                                            ))
+                                            skeletons.map((_, i) => <PostSkeleton key={i} />)
                                         ) : posts.length ? (
                                             <>
                                                 {posts.map((p, i) => (
-                                                    <Post
-                                                        key={p._id || i}
-                                                        post={p}
-                                                        setPosts={setPosts}
-                                                    />
+                                                    <Post key={p._id || i} post={p} setPosts={setPosts} />
                                                 ))}
                                                 {loadingPost && (
                                                     <>
@@ -1242,32 +1082,24 @@ const App = () => {
                                                     </>
                                                 )}
                                                 {hasMore ? (
-                                                    <div
-                                                        ref={sentinelRef}
-                                                        className="sp-end"
-                                                    >
+                                                    <div ref={sentinelRef} className="sp-end">
                                                         {loadingPost
                                                             ? "Loading more posts..."
                                                             : "Scroll for more"}
                                                     </div>
                                                 ) : (
-                                                    <div className="sp-end">
-                                                        You reached the end ✨
-                                                    </div>
+                                                    <div className="sp-end">You reached the end ✨</div>
                                                 )}
                                             </>
                                         ) : (
                                             <div className="sp-empty">
-                                                <span>
-                                                    No posts loaded yet ⛔
-                                                </span>
+                                                <span>No posts loaded yet ⛔</span>
                                                 <Spinner loading />
                                             </div>
                                         )}
                                     </div>
 
-                                    {hasMore &&
-                                    (postScrolledEnd || loadingPost) ? (
+                                    {hasMore && (postScrolledEnd || loadingPost) ? (
                                         <button
                                             type="button"
                                             onClick={() => fetchPost()}
@@ -1278,9 +1110,7 @@ const App = () => {
                                             }
                                             disabled={loadingPost}
                                         >
-                                            {!loadingPost
-                                                ? "Load More"
-                                                : "Loading More..."}
+                                            {!loadingPost ? "Load More" : "Loading More..."}
                                         </button>
                                     ) : null}
                                 </>
@@ -1292,9 +1122,7 @@ const App = () => {
                             Content={
                                 <>
                                     <div className="sp-bar-head">
-                                        <h3 className="sp-title">
-                                            Create a Post
-                                        </h3>
+                                        <h3 className="sp-title">Create a Post</h3>
                                     </div>
                                     <div className="sp-composer-wrap">
                                         <div className="sp-composer-box">
@@ -1302,19 +1130,12 @@ const App = () => {
                                                 ref={postInput}
                                                 value={postContent}
                                                 onChange={e => {
-                                                    const val = sanitizeText(
-                                                        e.target.value
-                                                    );
-                                                    if (
-                                                        val.length <=
-                                                        maxPostContentLength
-                                                    ) {
+                                                    const val = sanitizeText(e.target.value);
+                                                    if (val.length <= maxPostContentLength) {
                                                         setPostContent(val);
                                                     }
                                                 }}
-                                                maxLength={
-                                                    maxPostContentLength + 1
-                                                }
+                                                maxLength={maxPostContentLength + 1}
                                                 placeholder="Enter Your Message"
                                                 className={
                                                     isMaxContentHitted()
@@ -1333,25 +1154,17 @@ const App = () => {
                                                 {isMaxContentHitted()
                                                     ? `Max: ${maxPostContentLength}`
                                                     : `Remain ${
-                                                          maxPostContentLength -
-                                                          postContent.length
+                                                          maxPostContentLength - postContent.length
                                                       }`}
                                             </span>
 
-                                            <ImagePicker
-                                                onSelect={fl => setPostImage(fl)}
-                                            />
+                                            <ImagePicker onSelect={fl => setPostImage(fl)} />
 
                                             <input
                                                 value={authorName}
                                                 onChange={e => {
-                                                    const v = sanitizeText(
-                                                        e.target.value
-                                                    );
-                                                    if (
-                                                        v.length <=
-                                                        maxAuthorName
-                                                    ) {
+                                                    const v = sanitizeText(e.target.value);
+                                                    if (v.length <= maxAuthorName) {
                                                         setAuthorName(v);
                                                     }
                                                 }}
@@ -1361,30 +1174,20 @@ const App = () => {
                                                 placeholder="Enter Author Name..."
                                             />
 
-                                            {postContent.length <
-                                                maxPostContentLength &&
-                                            authorName.length <
-                                                maxAuthorName &&
+                                            {postContent.length < maxPostContentLength &&
+                                            authorName.length < maxAuthorName &&
                                             !posting ? (
                                                 <button
                                                     type="button"
                                                     className={
-                                                        sanitizeText(
-                                                            postContent
-                                                        ).trim() !== "" &&
-                                                        sanitizeText(
-                                                            authorName
-                                                        ).trim() !== ""
+                                                        sanitizeText(postContent).trim() !== "" &&
+                                                        sanitizeText(authorName).trim() !== ""
                                                             ? "sp-postBtn clickable"
                                                             : "sp-postBtn"
                                                     }
                                                     disabled={
-                                                        sanitizeText(
-                                                            postContent
-                                                        ).trim() === "" ||
-                                                        sanitizeText(
-                                                            authorName
-                                                        ).trim() === ""
+                                                        sanitizeText(postContent).trim() === "" ||
+                                                        sanitizeText(authorName).trim() === ""
                                                     }
                                                     onClick={makePost}
                                                 >
@@ -1396,9 +1199,7 @@ const App = () => {
 
                                     <div
                                         className={
-                                            posting
-                                                ? "sp-loadingBg"
-                                                : "sp-loadingBg hidden"
+                                            posting ? "sp-loadingBg" : "sp-loadingBg hidden"
                                         }
                                     >
                                         <Spinner content="Making Post 📬" />
